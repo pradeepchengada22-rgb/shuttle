@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "mining-shuttle-openenv"
+version = "1.0.0"
+description = "RL environment for autonomous shuttle vehicles in underground mine tunnels"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.110.0",
+    "uvicorn==0.29.0",
+    "openai>=2.7.2",
+    "pydantic==2.7.0",
+    "pyyaml==6.0.1",
+    "openenv-core>=0.2.0",
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.openenv]
+name = "mining-shuttle-openenv"
+version = "1.0.0"
+entry_point = "env.shuttle_env:ShuttleEnv"
+inference_script = "inference.py"

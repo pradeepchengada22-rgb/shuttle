@@ -1,0 +1,99 @@
+name: mining-shuttle-openenv
+version: "1.0.0"
+description: >
+  An RL environment simulating an autonomous shuttle vehicle navigating
+  underground mine tunnels. The agent must balance delivery efficiency,
+  worker safety, and smooth driving. Features graduated proximity penalties,
+  dust visibility events, load-weight physics, and tunnel grade effects.
+
+environment:
+  entry_point: env.shuttle_env:ShuttleEnv
+  actions:
+    - accelerate
+    - brake
+    - maintain
+  observation:
+    position:
+      type: float
+      description: Shuttle position along tunnel in meters (0 = loading bay)
+    speed:
+      type: float
+      description: Current speed in m/s
+    target_speed:
+      type: float
+      description: Recommended cruise speed for this task
+    speed_limit:
+      type: float
+      description: Hard tunnel speed limit — do not exceed
+    load_weight:
+      type: float
+      description: Normalized load weight (affects acceleration and braking)
+    distance_to_goal:
+      type: float
+      description: Meters remaining to unload station
+    tunnel_grade:
+      type: float
+      description: Tunnel incline — positive = uphill, negative = downhill
+    visibility:
+      type: float
+      description: Sensor range in meters (reduced during dust events)
+    nearest_worker_dist:
+      type: float
+      description: Distance to nearest human worker in meters (-1 if none visible)
+    worker_in_zone:
+      type: bool
+      description: True if any worker is within the 10m warning zone
+    steps_remaining:
+      type: int
+      description: Steps left before episode timeout
+
+tasks:
+  - name: easy
+    description: Straight tunnel, no workers, flat grade. Reach unload station at target speed.
+    entry_point: env.tasks:get_task
+    args:
+      task_name: easy
+    grader: env.grader:grade
+    max_steps: 60
+
+  - name: medium
+    description: Straight tunnel with 2 fixed human workers. Must slow to walking pace near workers.
+    entry_point: env.tasks:get_task
+    args:
+      task_name: medium
+    grader: env.grader:grade
+    max_steps: 80
+
+  - name: hard
+    description: Narrow tunnel, random workers, dust visibility events, uphill grade, heavy load.
+    entry_point: env.tasks:get_task
+    args:
+      task_name: hard
+    grader: env.grader:grade
+    max_steps: 100
+
+agent:
+  entry_point: inference:main
+  inference_script: inference.py
+
+reward:
+  min: -200.0
+  max: 150.0
+  description: >
+    Three independent reward sources per step:
+    (1) Progress Monitor: +0.5 per meter toward unload station, +150 delivery bonus.
+    (2) Safety Monitor: graduated penalty -0.5 to -5.0 per step near workers,
+        -200 collision penalty (episode ends).
+    (3) Efficiency Monitor: +0.2 smooth driving bonus, -1.0 per m/s over speed limit.
+    Timeout penalty: -30.
+
+metadata:
+  author: your-hf-username
+  tags:
+    - mining
+    - autonomous-vehicles
+    - safety-critical
+    - multi-reward
+    - real-world
+    - openenv
+  license: MIT

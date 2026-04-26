@@ -1,0 +1,13 @@
+accelerate>=0.30.0
+fastapi>=0.110.0
+matplotlib>=3.8.0
+numpy>=1.26.0
+openai>=1.40.0
+openenv-core>=0.2.0
+peft>=0.11.0
+pydantic>=2.7.0
+pyyaml>=6.0.1
+torch>=2.2.0
+transformers>=4.41.0
+trl>=1.2.0
+uvicorn>=0.29.0

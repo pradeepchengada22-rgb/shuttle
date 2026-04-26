@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+freshenv/
+*.egg-info/
+dist/
+build/
+
+# Training outputs
+trained_flan_model/
+best_flan_model/
+trained_ppo_model/
+*.pt
+*.pth
+*.ckpt
+training_checkpoint.pt
+
+# Logs and results
+*.log
+*.json
+reward_logs.json
+eval_report.json
+
+# Plots
+*.png
+before_after_eval.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
